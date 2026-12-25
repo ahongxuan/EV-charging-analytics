@@ -134,55 +134,6 @@ EV-charging-analytics/
 
 Original script paths and SQL identifiers are retained. Documentation, chart labels, comments, and console explanations are in English; source data values are preserved.
 
-## Reproduce the Analysis
-
-Install the Python dependencies in a virtual environment:
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-```
-
-In a DuckDB SQL client, import the CSV while preserving identifier strings:
-
-```sql
-CREATE OR REPLACE TABLE jpl_sessions AS
-SELECT * FROM read_csv('data/raw/jpl_sessions.csv', header=true, all_varchar=true);
-```
-
-Run the four files in `sql/` in numerical order. In the DuckDB CLI:
-
-```text
-.read sql/01_clean_data.sql
-.read sql/02_retention.sql
-.read sql/03_funnel.sql
-.read sql/04_reconciliation_checks.sql
-```
-
-Inspect `funnel_summary`, `retention_summary`, `customer_sessions_count`, and `validation_results`. The weighted Week 1 calculation is:
-
-```sql
-SELECT
-    sum(c.distinct_users) AS week1_returned,
-    sum(w.distinct_users) AS eligible_users,
-    round(100.0 * sum(c.distinct_users) / sum(w.distinct_users), 2) AS week1_retention_pct
-FROM cohort_with_users c
-JOIN cohort_with_users w
-  ON c.first_corhot = w.first_corhot AND w.week_since_first = 0
-WHERE c.week_since_first = 1
-  AND c.first_corhot + INTERVAL '2 weeks'
-      <= (SELECT max(connectionTime_ts) FROM sessions_analysis);
-```
-
-Run the simulations from the repository root:
-
-```bash
-python "reports/AB test/Unclaim_users.py"
-python "reports/AB test/Small_corhort_Retation.py"
-python "reports/AB test/Charge_frequency.py"
-```
-
 ## Data Source and Scope
 
 Data comes from the JPL site in [ACN-Data / Caltech](https://ev.caltech.edu/dataset.html). Follow that page's citation and data-use requirements when publishing research.
