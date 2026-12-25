@@ -16,6 +16,8 @@ ev-charging-analytics/
 ├── reports/
 │   └── tables/              # Aggregate CSV exports after a successful run
 ├── scripts/
+│   ├── download/
+│   │   └── resume_load_url.py # Download JPL data using a local API token
 │   └── run_analysis.py      # Loads a CSV and runs the SQL pipeline
 ├── sql/
 │   ├── 01_clean_data.sql
@@ -25,7 +27,27 @@ ev-charging-analytics/
 └── requirements.txt
 ```
 
-The original download scripts, including `resume_load_url.py`, and existing generated tables have not yet been added. `scripts/run_analysis.py` is a new analysis runner, not a replacement downloader.
+The downloader is adapted from the supplied `resume_load_url.py`. Existing generated tables have not yet been added. `scripts/run_analysis.py` runs the SQL analysis.
+
+## Download or resume JPL data
+
+Obtain your own access token from the [ACN-Data portal](https://ev.caltech.edu/dataset.html). After installing the requirements below, set `ACN_API_TOKEN` in your shell environment without saving it in a tracked file. The script does not load `.env` automatically.
+
+```bash
+python scripts/download/resume_load_url.py
+```
+
+By default, it merges `data/raw/jpl_sessions_partial.csv` with downloaded records, writes periodic checkpoints, and writes `data/raw/jpl_sessions.csv` only after all next-page links have been followed and available total-count checks pass. For an existing CSV elsewhere:
+
+```bash
+python scripts/download/resume_load_url.py \
+  --partial /path/to/jpl_sessions_partial.csv \
+  --output data/raw/jpl_sessions.csv
+```
+
+Each run checks pages from the beginning and deduplicates by `sessionID`. A legacy CSV has no reliable page cursor; row count alone does not establish which pages were retrieved. Rechecking pages takes longer but can fill earlier gaps. Existing ID strings are preserved, and freshly fetched records update matching IDs. HTTP failures retain partial progress and exit with an error; they do not replace a previous completed file. TLS certificate verification stays enabled.
+
+The [official API documentation](https://ev.caltech.edu/dataset.html) describes token authentication and `_links.next` pagination. The dataset can change during a long pull; traversal and count checks do not provide a server-side snapshot. The actual CSV has not yet been independently validated.
 
 ## Run locally
 
