@@ -1,5 +1,5 @@
-# SQL 导出表
+# SQL Exports
 
-此目录保存已上传的 `sessions_clean`、`sessions_analysis`、`first_session`、`sessions_with_cohort`、`cohort_with_users`、`funnel_summary` 和 `customer_sessions_count` CSV。
+This directory contains the uploaded CSV exports of `sessions_clean`, `sessions_analysis`, `first_session`, `sessions_with_cohort`, `cohort_with_users`, `funnel_summary`, and `customer_sessions_count`.
 
-根目录 README 说明指标口径；`reports/tables/` 保存本次重算的展示及核对结果。原始 CSV 位于 `data/raw/jpl_sessions.csv`。在 DuckDB 中导入为 `jpl_sessions`，再按顺序运行 `sql/` 中的四个文件即可重建分析表。
+The root README defines the metrics. `reports/tables/` contains recomputed aggregate display and validation results. Load `data/raw/jpl_sessions.csv` into DuckDB as `jpl_sessions`, then run the four SQL files in numerical order to rebuild the analysis tables.

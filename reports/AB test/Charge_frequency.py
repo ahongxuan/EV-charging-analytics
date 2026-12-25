@@ -9,8 +9,8 @@ user), which needs different tools than direction 1 and direction 3
 (both used proportions / z-tests, because "activated" and "returned"
 are yes/no outcomes -- "how many times someone charged" is not).
 
-Baseline numbers come from all 446 activated users in the funnel:
-mean session count = 54.30, std = 68.72 -- extremely right-skewed
+Baseline numbers come from all 458 identified users in the funnel:
+mean session count = 55.08, std = 70.99 -- extremely right-skewed
 (std > mean), meaning a small number of "power users" charge far
 more often than the typical user, and that noise is what makes this
 metric hard to move a statistical needle on.
@@ -22,10 +22,11 @@ from statsmodels.stats.power import TTestIndPower
 
 np.random.seed(42)
 
-baseline_mean = 54.30493273542601
-baseline_std  = 68.72283576358534
-n_users       = 446
-n_per_group   = n_users // 2   # 223 -- splitting the entire activated population
+# Source: data/processed/customer_sessions_count.csv, checked against SQL.
+baseline_mean = 55.07860262008734
+baseline_std  = 70.99010887902443
+n_users       = 458
+n_per_group   = n_users // 2   # 229 -- splitting the entire identified population
 
 alpha = 0.05
 power = 0.8
@@ -56,10 +57,10 @@ print(f"Feasible? {'YES' if feasible_10 else 'NO'} "
       f"-- short by {required_n_10*2 - n_users} people\n")
 
 # ============================================================
-# PART 2: What's the actual ceiling? (MDE with all 446 users)
+# PART 2: What's the actual ceiling? (MDE with all 458 users)
 # ============================================================
 print("=" * 60)
-print("PART 2: Minimum Detectable Effect with all 446 users")
+print(f"PART 2: Minimum Detectable Effect with all {n_users} users")
 print("=" * 60)
 
 mde_d = TTestIndPower().solve_power(
@@ -76,7 +77,7 @@ print(f"of at least ~{mde_pct:.0f}% to have an 80% chance of ever being detected
 print(f"The 10% target from Part 1 is well below this floor -- not testable here.\n")
 
 # ============================================================
-# PART 3: A feasible target -- +35% lift (above the ~33.6% floor)
+# PART 3: A feasible target -- +35% lift (compare with the MDE above)
 # ============================================================
 print("=" * 60)
 print("PART 3: Target = +35% lift")
@@ -125,9 +126,10 @@ else:
     print("Cannot rule out that the observed difference is just noise.")
 
 print("""
-Reminder: as with the earlier simulations, this p-value only says the
-observed gap is unlikely to be pure noise IN THIS SIMULATED DATASET --
-where WE set the treatment mean to be 35% higher going in. It does not
-prove a real loyalty/reminder program would actually produce a 35% lift;
-that number was our assumption, not a measured outcome.
+Reminder: the p-value tests the difference IN THIS SIMULATED DATASET.
+The underlying normal treatment mean was assumed to be 35% higher.
+Clipping negative draws to zero changes both simulated means, so the
+realized relative lift is not necessarily 35%. The power calculation
+uses the original, unclipped mean and standard deviation assumptions.
+This does not establish the effect of a real loyalty/reminder program.
 """)

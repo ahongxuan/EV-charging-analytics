@@ -1,0 +1,39 @@
+============================================================
+STEP 1: How many people would this test need?
+============================================================
+Baseline return rate: 9.09%
+Target return rate:   40.00%
+MDE (gap we're trying to detect): 30.9 percentage points
+Effect size (Cohen's h): 0.7569  <- huge, because the gap is huge
+
+Required sample size PER GROUP: 28
+Required TOTAL (both groups):   56
+
+Actual people who exist in this cohort: 11
+Feasible as a real A/B test? NO
+  -> short by 45 people (5.1x more than actually exist)
+
+============================================================
+STEP 2: What happens if we run it anyway, on the 11 people we have?
+============================================================
+Control (n=5, no push):      1/5 returned (20.0%)
+Treatment (n=6, gets push): 3/6 returned (50.0%)
+
+Z-statistic: 1.030
+P-value:     0.3031
+Result: NOT significant (p >= 0.05).
+
+Caveat: with only 5 vs 6 people, a single person's outcome swings the
+observed rate by ~17-20 percentage points. Power is low, and the normal
+approximation used by this z-test is unreliable at these small counts.
+This simulated readout is exploratory and does not validate a real push.
+
+============================================================
+STEP 3: How consistent is that result? (1,000 repeated simulations)
+============================================================
+Out of 1000 simulated runs of this exact test (assuming the effect
+is REALLY there at 9.09% -> 40%), only 10.4% came back significant.
+This estimates the rejection frequency at n=5 vs 6;
+it is a Monte Carlo estimate for this approximate test, not exact power.
+Undefined tests: 34/1000; counted as non-rejections.
+The result is below the 80% target and does not validate a real intervention.

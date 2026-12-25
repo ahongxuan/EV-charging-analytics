@@ -11,8 +11,9 @@ A/B testing workflow (power analysis -> simulation -> significance
 test -> interpretation) end to end.
 
 Baseline numbers below come from the project's funnel analysis
-(see funnel_analysis.sql): out of 24,950 sessions, 24,220 were
-claimed (userID present), giving a 97.07% activation rate.
+(see sql/03_funnel.sql): out of 25,975 sessions, 25,226 were
+claimed (userID present), giving a 97.12% identification rate.
+The legacy activation label is retained below as an identification proxy.
 """
 
 import numpy as np
@@ -26,8 +27,8 @@ np.random.seed(42)
 # Step 1: Power analysis — how many users do we need per group?
 # ============================================================
 
-baseline_rate = 0.9707   # current activation rate (control)
-target_rate = 0.98535    # hoped-for rate if the intervention works
+baseline_rate = 25226 / 25975  # SQL session identification rate (control)
+target_rate = baseline_rate + (1 - baseline_rate) / 2  # hypothetical intervention
                           # (cuts the remaining unclaimed share in half)
 alpha = 0.05              # accept a 5% chance of a false positive
 power = 0.8               # want an 80% chance of detecting the effect
@@ -95,3 +96,7 @@ if p_value < alpha:
 else:
     print(f"Result: NOT statistically significant (p >= {alpha}).")
     print("Cannot rule out that the observed difference is just noise.")
+
+print("Simulation only: the target halves the SQL baseline's unclaimed share.")
+print("Repeated sessions from the same user are not independent experimental users.")
+print("This simulated p-value does not establish a real intervention effect.")

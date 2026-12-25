@@ -1,0 +1,9 @@
+{
+  "python": "3.12.1",
+  "numpy": "1.26.3",
+  "scipy": "1.11.4",
+  "statsmodels": "0.14.1",
+  "random_seed": 42,
+  "experiment_status": "simulation_only",
+  "baseline_source": "SQL exports in data/processed"
+}

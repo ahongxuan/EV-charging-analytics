@@ -1,0 +1,43 @@
+============================================================
+PART 1: Target = +10% lift
+============================================================
+Baseline mean: 55.08 sessions
+Target mean (+10%): 60.59 sessions
+Cohen's d: 0.0776
+Required n per group: 2609  (total: 5218)
+Actual activated users available: 458
+Feasible? NO -- short by 4760 people
+
+============================================================
+PART 2: Minimum Detectable Effect with all 458 users
+============================================================
+With 229 per group, minimum detectable Cohen's d: 0.2624
+-> minimum detectable lift: 18.63 sessions (33.8%)
+CONCLUSION: a real experiment on this population needs a TRUE lift
+of at least ~34% to have an 80% chance of ever being detected.
+The 10% target from Part 1 is well below this floor -- not testable here.
+
+============================================================
+PART 3: Target = +35% lift
+============================================================
+Target mean (+35%): 74.36 sessions
+Cohen's d: 0.2716
+Required n per group: 214  (total: 428)
+Actual activated users available: 458
+Feasible? YES
+
+Simulated control mean:   62.58  (n=229)
+Simulated treatment mean: 80.57  (n=229)
+
+T-statistic: 3.230
+P-value:     0.0013
+Result: statistically significant (p < 0.05).
+The observed lift is unlikely to be due to chance alone.
+
+Reminder: the p-value tests the difference IN THIS SIMULATED DATASET.
+The underlying normal treatment mean was assumed to be 35% higher.
+Clipping negative draws to zero changes both simulated means, so the
+realized relative lift is not necessarily 35%. The power calculation
+uses the original, unclipped mean and standard deviation assumptions.
+This does not establish the effect of a real loyalty/reminder program.
+

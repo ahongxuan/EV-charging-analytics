@@ -23,11 +23,10 @@ np.random.seed(42)
 # Step 1: Power analysis -- how many people would we need?
 # ============================================================
 
-cohort_size = 11          # actual number of people in this cohort, period
-baseline_rate = 0.0909    # observed return rate at the low point (week 20: 1/11)
+cohort_size = 11          # SQL: cohort 2019-02-11 has 11 users at week 0
+baseline_rate = 1 / 11    # SQL: 1 returning user at week 20; use exact counts
 target_rate = 0.40        # hoped-for rate if a recall push works
-                           # (this cohort ran 45-64% in its first few weeks,
-                           # so 40% is a "back to normal," not an inflated ask)
+                           # (a hypothetical target, not a measured push effect)
 alpha = 0.05
 power = 0.8
 
@@ -98,10 +97,9 @@ else:
 
 print("""
 Caveat: with only 5 vs 6 people, a single person's outcome swings the
-observed rate by ~17-20 percentage points. This test has essentially no
-power to reliably detect anything -- any p-value it produces (significant
-or not) is not trustworthy, because the sample is ~1/5th the size the
-power analysis said was the minimum needed.
+observed rate by ~17-20 percentage points. Power is low, and the normal
+approximation used by this z-test is unreliable at these small counts.
+This simulated readout is exploratory and does not validate a real push.
 """)
 
 # ============================================================
@@ -119,20 +117,28 @@ print("=" * 60)
 np.random.seed(42)
 n_sims = 1000
 significant_count = 0
+undefined_count = 0
 
 for _ in range(n_sims):
     a = np.random.binomial(n=1, p=baseline_rate, size=n_control)
     b = np.random.binomial(n=1, p=target_rate, size=n_treatment)
     try:
-        _, p = proportions_ztest([b.sum(), a.sum()], [n_treatment, n_control],
-                                   alternative='two-sided')
+        # Both arms can have zero events, yielding an undefined z statistic.
+        with np.errstate(divide='ignore', invalid='ignore'):
+            _, p = proportions_ztest([b.sum(), a.sum()], [n_treatment, n_control],
+                                       alternative='two-sided')
+        if not np.isfinite(p):
+            undefined_count += 1
+            continue
         if p < alpha:
             significant_count += 1
     except Exception:
-        pass  # can happen when both groups return identical proportions
+        undefined_count += 1
 
 observed_power = significant_count / n_sims
 print(f"Out of {n_sims} simulated runs of this exact test (assuming the effect")
 print(f"is REALLY there at 9.09% -> 40%), only {observed_power*100:.1f}% came back significant.")
-print(f"That is the test's TRUE power at n={n_control} vs {n_treatment} -- far below the")
-print(f"80% power we designed for, confirming the Step 1 sample-size math.")
+print(f"This estimates the rejection frequency at n={n_control} vs {n_treatment};")
+print("it is a Monte Carlo estimate for this approximate test, not exact power.")
+print(f"Undefined tests: {undefined_count}/{n_sims}; counted as non-rejections.")
+print("The result is below the 80% target and does not validate a real intervention.")

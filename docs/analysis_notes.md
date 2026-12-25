@@ -2,7 +2,7 @@
 
 ## Source coverage
 
-The source CSV is a partial download. Validate the downloader's pagination, checkpointing, duplicate handling, date boundaries, and reported source totals before drawing final conclusions. SQL reconciliation detects internal inconsistencies but cannot prove that missing API pages were downloaded.
+The source CSV is a historical snapshot containing 30,750 sessions from September 2018 through May 2021. Full API history coverage is unverified. Validate the downloader's pagination, checkpointing, duplicate handling, date boundaries, and reported source totals before drawing final conclusions. SQL reconciliation detects internal inconsistencies but cannot prove that missing API pages were downloaded.
 
 ## User identity and missingness
 
@@ -36,5 +36,11 @@ These values are not a measured signup-to-activation conversion funnel. Multiple
 
 The checks use independent cohort membership for week-0 comparison. The normalization check allows different raw representations when they resolve to one cleaned ID. Grid checks compare expected and actual cohort-week keys, which catches an entirely absent cohort and gaps that a simple row-count comparison can miss. Outlier cohorts are flagged for investigation, not automatically treated as data errors.
 
-Passing checks establishes internal consistency under these assumptions, not source completeness or causal validity. The root README now reports results recomputed from the repository CSV: all 14 reconciliation checks passed, and the seven uploaded SQL exports matched after numeric CSV representation normalization and floating-point tolerance. The dashboard's aggregate Week 1 retention includes only cohorts with a fully observed Week 1; see the README for its eligibility query. The experiment scripts still contain older baselines and have not been recalibrated.
+Passing checks establishes internal consistency under these assumptions, not source completeness or causal validity. The root README reports results recomputed from the repository CSV: all 14 reconciliation checks passed, and the seven uploaded SQL exports matched after numeric CSV representation normalization and floating-point tolerance. The dashboard's aggregate Week 1 retention includes only cohorts with a fully observed Week 1; see the README for its eligibility query.
+
+## A/B simulations
+
+The three existing experiment scripts retain their original power-analysis, feasibility, simulation, and test structure. Their baselines now match the SQL outputs: 458 identified users, 55.07860262008734 mean sessions, 70.99010887902443 sample standard deviation, 25,226 identified sessions out of 25,975, and a week-20 return count of 1 out of 11 for the February 11, 2019 cohort. The +10%, +35%, 40% recall, and halved-unclaimed-share targets remain hypothetical assumptions.
+
+The session-identification simulation uses independent Bernoulli draws; repeated real sessions from the same user would violate that independence assumption. The frequency script retains clipped normal draws; clipping changes the generated means, while its power calculation uses unclipped normal assumptions. Cumulative session counts also reflect unequal observation durations. The small-cohort script retains its original z-test for illustration, although the normal approximation is unreliable at such small counts. Its repeated-run rejection rate is a Monte Carlo estimate, not exact power; undefined tests are counted explicitly as non-rejections. None of these simulations establishes a real intervention effect.
 

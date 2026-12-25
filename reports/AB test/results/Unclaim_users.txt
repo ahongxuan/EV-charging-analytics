@@ -1,0 +1,17 @@
+Baseline activation rate: 97.12%
+Target activation rate:   98.56%
+Effect size (Cohen's h):  0.1005
+Required sample size per group: 1553
+Total sample size (both groups): 3106
+
+Group A (control):   1512/1553 activated (97.36%)
+Group B (treatment): 1535/1553 activated (98.84%)
+
+Z-statistic: 3.023
+P-value:     0.0025
+
+Result: statistically significant (p < 0.05).
+The observed lift is unlikely to be due to chance alone.
+Simulation only: the target halves the SQL baseline's unclaimed share.
+Repeated sessions from the same user are not independent experimental users.
+This simulated p-value does not establish a real intervention effect.
