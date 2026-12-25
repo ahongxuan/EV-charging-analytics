@@ -22,7 +22,7 @@ The analysis includes sessions on or after **January 1, 2019**. Observed session
 | Mean sessions per identified user | **55.08** | 25,226 / 458; sample standard deviation: 70.99 |
 | First-observed weekly cohorts | **92** | Distinct first-observed weeks within the analysis window |
 
-Sources: [funnel summary](data/processed/funnel_summary.csv), [user session summary](data/processed/customer_sessions_count.csv), and [cohort counts](data/processed/cohort_with_users.csv). The [dashboard metrics CSV](reports/tables/dashboard_metrics.csv) and [metrics and reconciliation JSON](reports/tables/dashboard_metrics.json) record the displayed values and denominators.
+Sources: [funnel summary](data/processed/funnel_summary.csv), [user session summary](data/processed/customer_sessions_count.csv), and [cohort counts](data/processed/cohort_with_users.csv). The [dashboard metrics CSV](data/processed/dashboard_metrics.csv) and [metrics and reconciliation JSON](data/processed/dashboard_metrics.json) record the displayed values and denominators.
 
 The source CSV contains **30,750 sessions**, from **September 5, 2018 at 11:04:13 to May 26, 2021 at 20:24:19 UTC**. The analysis excludes 4,775 sessions before January 2019. This repository snapshot does not establish complete coverage of ACN-Data history.
 
@@ -32,7 +32,7 @@ The source CSV contains **30,750 sessions**, from **September 5, 2018 at 11:04:1
 
 [01_clean_data.sql](sql/01_clean_data.sql) parses timestamps and normalizes inconsistent user ID representations, such as decimal and zero-padded forms, into nine-character strings. Read CSV columns as strings to avoid introducing further ID type-inference differences.
 
-The main analysis begins on January 1, 2019. [Quarterly identification rates](reports/tables/identification_by_quarter.csv) help assess missing-ID patterns. Changes in identification over time cannot by themselves establish app adoption or rule out differences in collection coverage.
+The main analysis begins on January 1, 2019. [Quarterly identification rates](data/processed/identification_by_quarter.csv) help assess missing-ID patterns. Changes in identification over time cannot by themselves establish app adoption or rule out differences in collection coverage.
 
 ### Identification and Repeat Usage
 
@@ -52,7 +52,7 @@ Retention is the number of distinct cohort users returning in a given week divid
 | 2019-01-07 | 50 | 100.00% | 66.00% | 64.00% | 68.00% |
 | 2019-01-14 | 16 | 100.00% | 43.75% | 68.75% | 56.25% |
 
-The December 31 label is the Monday of the week containing the first January 2019 observation; excluded 2018 sessions are not reintroduced. See the [complete retention table](reports/tables/retention_summary.csv).
+The December 31 label is the Monday of the week containing the first January 2019 observation; excluded 2018 sessions are not reintroduced. See the [complete retention table](data/processed/retention_summary.csv).
 
 **Weighted Week 1 retention includes only cohorts whose Week 1 has fully elapsed by the observation cutoff:** 249 / 455 = **54.73%**. The most recent cohort's three users are excluded because their Week 1 is incomplete. Summing all available W1 rows without that restriction gives 250 / 458 = 54.59%, which includes an unfinished week.
 
@@ -60,7 +60,7 @@ The 91.05% repeat-user share allows multiple sessions in the same week. It is di
 
 ### Weekly Session Volume
 
-The [weekly session table](reports/tables/weekly_sessions.csv) counts all sessions in the analysis window, whether or not the user is identified. Weeks without records are shown as zero. The first week is truncated by the analysis start and the final week ends on May 26, 2021.
+The [weekly session table](data/processed/weekly_sessions.csv) counts all sessions in the analysis window, whether or not the user is identified. Weeks without records are shown as zero. The first week is truncated by the analysis start and the final week ends on May 26, 2021.
 
 Volume declines during parts of 2020, including a stretch with no records. This describes recorded sessions in the current snapshot; it does not identify whether changes reflect demand, site operations, or collection coverage, and does not establish a causal explanation.
 
@@ -105,11 +105,11 @@ The session-identification target is computed from the exact SQL fraction: `base
 
 ## Data Validation
 
-The source CSV was loaded into DuckDB and all four SQL files were rerun. **All 14 internal reconciliation checks passed:** [validation results](reports/tables/validation_results.csv). Checks cover row counts, session ID uniqueness, ID formats, timestamps, cohort W0 membership, cohort-week grid completeness, and retention bounds.
+The source CSV was loaded into DuckDB and all four SQL files were rerun. **All 14 internal reconciliation checks passed:** [validation results](data/processed/validation_results.csv). Checks cover row counts, session ID uniqueness, ID formats, timestamps, cohort W0 membership, cohort-week grid completeness, and retention bounds.
 
-The seven existing SQL exports also reconcile. Numeric CSV representations are canonicalized for comparison, and floating-point summaries use a tolerance of 1e-12. The [reconciliation record](reports/tables/dashboard_metrics.json) identifies the source-data snapshot `6d08f1f`.
+The seven existing SQL exports also reconcile. Numeric CSV representations are canonicalized for comparison, and floating-point summaries use a tolerance of 1e-12. The [reconciliation record](data/processed/dashboard_metrics.json) identifies the source-data snapshot `6d08f1f`.
 
-[Cohort size outliers](reports/tables/cohort_outliers.csv) are investigation flags rather than automatic data errors. Passing checks establishes internal consistency, not complete API extraction or causal validity.
+[Cohort size outliers](data/processed/cohort_outliers.csv) are investigation flags rather than automatic data errors. Passing checks establishes internal consistency, not complete API extraction or causal validity.
 
 ## Repository Structure
 
@@ -119,7 +119,7 @@ EV-charging-analytics/
 ├── requirements.txt
 ├── data/
 │   ├── raw/jpl_sessions.csv
-│   └── processed/                  # Existing SQL exports
+│   └── processed/                  # SQL exports, aggregates, and validation results
 ├── sql/
 │   ├── 01_clean_data.sql
 │   ├── 02_retention.sql
@@ -128,8 +128,7 @@ EV-charging-analytics/
 ├── scripts/download/resume_load_url.py
 ├── reports/
 │   ├── AB test/                    # Original experiment files and results/
-│   ├── figures/project_dashboard.png
-│   └── tables/                     # Aggregate display and validation outputs
+│   └── figures/project_dashboard.png
 └── docs/analysis_notes.md
 ```
 
