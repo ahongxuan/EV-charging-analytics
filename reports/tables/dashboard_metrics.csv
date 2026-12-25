@@ -1,0 +1,8 @@
+metric,value,denominator
+analysis_sessions,25975,sessions on/after 2019-01-01
+identified_users,458,distinct non-null userID_clean
+identification_rate_pct,97.12,25975
+repeat_user_rate_pct,91.05,458
+week1_retention_pct,54.73,455
+week1_returned,249,455
+raw_sessions,30750,all source rows

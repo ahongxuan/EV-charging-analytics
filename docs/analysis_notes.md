@@ -36,5 +36,5 @@ These values are not a measured signup-to-activation conversion funnel. Multiple
 
 The checks use independent cohort membership for week-0 comparison. The normalization check allows different raw representations when they resolve to one cleaned ID. Grid checks compare expected and actual cohort-week keys, which catches an entirely absent cohort and gaps that a simple row-count comparison can miss. Outlier cohorts are flagged for investigation, not automatically treated as data errors.
 
-Passing checks establishes internal consistency under these assumptions, not source completeness or causal validity. Reported SQL results from the original project have not been independently reproduced against the real CSV.
+Passing checks establishes internal consistency under these assumptions, not source completeness or causal validity. The root README now reports results recomputed from the repository CSV: all 14 reconciliation checks passed, and the seven uploaded SQL exports matched after numeric CSV representation normalization and floating-point tolerance. The dashboard's aggregate Week 1 retention includes only cohorts with a fully observed Week 1; see the README for its eligibility query. The experiment scripts still contain older baselines and have not been recalibrated.
 

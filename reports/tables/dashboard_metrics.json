@@ -1,0 +1,31 @@
+{
+  "source_commit": "6d08f1fb9263605a7162c85702cacd3c6b1ffd56",
+  "raw_sessions": 30750,
+  "raw_start": "2018-09-05 11:04:13",
+  "raw_end": "2021-05-26 20:24:19",
+  "analysis_sessions": 25975,
+  "analysis_start": "2019-01-02 01:00:51",
+  "analysis_end": "2021-05-26 20:24:19",
+  "identified_sessions": 25226,
+  "unidentified_sessions": 749,
+  "identified_users": 458,
+  "repeat_users": 417,
+  "identification_rate": 97.12,
+  "repeat_user_rate": 91.05,
+  "week1_returned": 249,
+  "week1_eligible": 455,
+  "week1_retention": 54.72527472527472,
+  "mean_sessions": 55.07860262008734,
+  "std_sessions": 70.99010887902446,
+  "cohorts": 92,
+  "validation_checks": 14,
+  "uploaded_table_comparisons": {
+    "sessions_clean": "MATCH (numeric CSV representations canonicalized)",
+    "sessions_analysis": "MATCH (numeric CSV representations canonicalized)",
+    "first_session": "MATCH (numeric CSV representations canonicalized)",
+    "sessions_with_cohort": "MATCH (numeric CSV representations canonicalized)",
+    "cohort_with_users": "MATCH (numeric CSV representations canonicalized)",
+    "funnel_summary": "MATCH (numeric CSV representations canonicalized)",
+    "customer_sessions_count": "MATCH (floating-point tolerance 1e-12)"
+  }
+}
