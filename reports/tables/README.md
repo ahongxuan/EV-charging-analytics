@@ -1,6 +1,6 @@
 # Generated tables
 
-No actual data exports have been supplied yet. A successful analysis run creates:
+No actual data exports have been supplied yet. After running the SQL and reviewing the checks, export the desired aggregate tables here using your SQL client. Suggested filenames:
 
 | File | Contents |
 | --- | --- |
@@ -12,7 +12,6 @@ No actual data exports have been supplied yet. A successful analysis run creates
 | `session_rate_summary.csv` | Exposure-adjusted weekly session-rate summary |
 | `cohort_outliers.csv` | Cohorts larger than three times the median |
 | `validation_results.csv` | Pipeline reconciliation results |
-| `run_manifest.json` | Source hash, row count, observed date range, and run time |
 
 The exports are aggregates. They do not include the session-level or user-level intermediate tables. Review small-cohort exports before making them public.
 
